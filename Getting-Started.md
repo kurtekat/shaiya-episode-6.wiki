@@ -24,7 +24,7 @@ Cheat Engine isn't guaranteed to work for everyone. It's not an issue with the a
 
 ## sdev-db
 
-This library is for the **dbAgent** service. It is required for episode 6 clients, except versions like [0x12092000](https://github.com/kurtekat/shaiya-episode-6/tree/main/client/0x12092000). It adds support for the character list packet and the name availability packet.
+This library is for the **dbAgent** service. It is required for episode 6.4 clients. It adds support for the character list packet and the name availability packet.
 
 ## sdev
 
@@ -41,8 +41,6 @@ To use this library with episode 5 clients, comment the episode 6 macros. This i
 ```cpp
 // sdev/include/shaiya/common.h
 //#define SHAIYA_EP6
-//#define SHAIYA_EP6_3_US
-//#define SHAIYA_EP6_3_PT
 //#define SHAIYA_EP6_4_PT
 ```
 
@@ -51,9 +49,14 @@ For episode 6.4 clients, expose the `SHAIYA_EP6_4_PT` macro.
 ```cpp
 // sdev/include/shaiya/common.h
 //#define SHAIYA_EP6
-//#define SHAIYA_EP6_3_US
-//#define SHAIYA_EP6_3_PT
 #define SHAIYA_EP6_4_PT
+```
+
+Do not expose the `SHAIYA_EP6_BLACKSMITH` macro if you use Cheat Engine scripts for the blacksmith.
+
+```cpp
+// sdev/include/shaiya/common.h
+//#define SHAIYA_EP6_BLACKSMITH
 ```
 
 # Binaries
@@ -82,43 +85,23 @@ The episode 6 format has 6 quest results, each containing up to 3 items. The lib
 
 ## Item Duration
 
-Use the **Range** column in the **Items** table to store the number of days. The client stores the duration as seconds.
-
-| Days    | Seconds    |
-|---------|------------|
-| 1       | 86400      |
-| 7       | 604800     |
-| 30      | 2592000    |
-
-The **ExtDuration** field (see Parsec) should be 1 or 0 (true or false). It determines whether or not the following text appears in the item description.
-
-```
-// US
-889    "Duration [<v>day(s)]"
-890    "Duration [<v>day(s)]"
-
-// PT
-889    "Duração [<v>dia(s)][expansível]"
-890    "Duração [<v>dia(s)][expansível]"
-```
-
-Make sure `[dbo].[usp_Read_Char_Items_Simple_R]` hasn't been modified to delete items. The library does not delete items without sending a notification to the client. A copy of the original procedure can be found [here](https://github.com/kurtekat/shaiya-episode-6/blob/main/server/sdev/sql/%5Bdbo%5D.%5Busp_Read_Char_Items_Simple_R%5D.sql). Items will not be removed from guild warehouses.
+This feature was removed.
 
 ## Revenge Mark
 
 The kill count will determine which effect will be rendered. Notice effects are not supported.
 
-| KillCount    | Effect                     |
-|--------------|----------------------------|
-| 0            | N/A                        |
-| 1            | RevengeMark_Loop_01.EFT    |
-| 2            | RevengeMark_Loop_02.EFT    |
-| 3            | RevengeMark_Loop_03.EFT    |
-| 4            | RevengeMark_Loop_04.EFT    |
-| 5            | RevengeMark_Loop_05.EFT    |
-| 6            | RevengeMark_Loop_06.EFT    |
-| 7            | RevengeMark_Loop_07.EFT    |
-| 8 >          | RevengeMark_Loop_08.EFT    |
+| KillCount         | Effect                     |
+|-------------------|----------------------------|
+| 0                 | N/A                        |
+| 1                 | RevengeMark_Loop_01.EFT    |
+| 2                 | RevengeMark_Loop_02.EFT    |
+| 3                 | RevengeMark_Loop_03.EFT    |
+| 4                 | RevengeMark_Loop_04.EFT    |
+| 5                 | RevengeMark_Loop_05.EFT    |
+| 6                 | RevengeMark_Loop_06.EFT    |
+| 7                 | RevengeMark_Loop_07.EFT    |
+| 8 (or greater)    | RevengeMark_Loop_08.EFT    |
 
 The 6.4 PT clients in this repository support message 508, but do not support message 509.
 
@@ -131,7 +114,7 @@ The 6.4 PT clients in this repository support message 508, but do not support me
 
 Skill ability 70 will be used for evaluation. The following skills are supported.
 
-| SkillId    | SkillName           |
+| SkillID    | SkillName           |
 |------------|---------------------|
 | 398        | Frenzied Force      |
 | 399        | Frenzied Focus      |
@@ -224,7 +207,7 @@ The client uses the following math to determine the maximum gold input.
 goldPerPercentage * 4 + goldPerPercentage
 ```
 
-Set the minimum and maximum constants in **Synthesis.h** to change the result. The minimum will be used as a divisor (see packet_gem.cpp line 606), so don't set it to zero. The values in the library are the same as the official server.
+Set the minimum and maximum constants in **Synthesis.h** to change the result. The minimum will be used as a divisor (see packet_gem.cpp line 561), so don't set it to zero. The maximum money is the same as the official server.
 
 ```cpp
 constexpr auto synthesis_min_money = 100000000U;
@@ -250,7 +233,7 @@ The client expects the file to be encrypted.
 
 ![Capture2](https://github.com/kurtekat/shaiya-episode-6/assets/142125482/01b93010-05a5-4323-b8d5-e890551ed4b7)
 
-#### Description
+#### Bonus Description
 
 `" Sinergia [5]\n- LUC +20\n- DEX +50\n- STR +70"`
 
