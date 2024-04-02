@@ -75,7 +75,17 @@ The file is from [this](https://www.elitepvpers.com/forum/shaiya-pserver-guides-
 
 ## ps_game
 
-File **v1** is very close to the original code. File **v2** has been modified to support the episode 6 NpcQuest format. The **game** service uses C functions to do file I/O, so it will fail silently if the **SData** format is incorrect.
+### v1
+
+This file is very close to the original code. Its purpose is to provide a version that hasn't been modified.
+
+### v2
+
+This file has been modified to support the episode 6 NpcQuest format.
+
+### v3
+
+This file has been modified to support level 80 as well as the episode 6 NpcQuest format (experimental).
 
 # Features
 
